@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Nididas - Cửa Hàng Đồ Thể Thao</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f5f5f5;
+        }
+        header {
+            background-color: #111;
+            color: #fff;
+            padding: 15px 30px;
+        }
+        header h1 {
+            margin: 0;
+        }
+        nav {
+            margin-top: 10px;
+        }
+        nav a {
+            color: #fff;
+            margin-right: 20px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .container {
+            padding: 30px;
+        }
+        .filters {
+            margin-bottom: 20px;
+        }
+        .filters button {
+            margin-right: 10px;
+            padding: 8px 14px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .product {
+            background: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .product img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+        .price {
+            color: #e53935;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        button {
+            background-color: #111;
+            color: #fff;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #333;
+        }
+        #cart {
+            position: fixed;
+            right: 20px;
+            top: 20px;
+            background: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            width: 250px;
+        }
+        footer {
+            background-color: #111;
+            color: #fff;
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div style="display:flex;align-items:center;gap:15px;">
+        <img src="logo-nididas.png" alt="Logo Nididas" style="height:50px;">
+        <h1 style="margin:0;">NIDIDAS</h1>
+    </div>
+    <nav>
+        <a href="#">Trang chủ</a>
+        <a href="#">Giày</a>
+        <a href="#">Áo thể thao</a>
+        <a href="#">Liên hệ</a>
+    </nav>
+</header>
+
+<div class="container">
+    <h2>Sản phẩm</h2>
+
+    <div class="filters">
+        <button onclick="filterProducts('all')">Tất cả</button>
+        <button onclick="filterProducts('giay')">Giày</button>
+        <button onclick="filterProducts('ao')">Áo</button>
+        <button onclick="filterProducts('quan')">Quần</button>
+        <button onclick="filterProducts('bong')">Bóng</button>
+        <button onclick="filterProducts('binh')">Bình nước</button>
+    </div>
+
+    <div class="products">
+        <div class="product" data-category="giay">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff" alt="Giày chạy bộ">
+            <h3>Giày Chạy Bộ Nididas</h3>
+            <p class="price">1.650.000đ</p>
+            <button onclick="addToCart('Giày Chạy Bộ Nididas', 1650000)">Thêm vào giỏ</button>
+        </div>
+
+        <div class="product" data-category="giay">
+            <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519" alt="Giày bóng đá">
+            <h3>Giày Bóng Đá Nididas</h3>
+            <p class="price">1.250.000đ</p>
+            <button onclick="addToCart('Giày Bóng Đá Nididas', 1250000)">Thêm vào giỏ</button>
+        </div>
+
+        <div class="product" data-category="giay">
+            <img src="https://images.unsplash.com/photo-1519744792095-2f2205e87b6f" alt="Giày training">
+            <h3>Giày Training Nididas</h3>
+            <p class="price">1.250.000đ</p>
+            <button onclick="addToCart('Giày Training Nididas', 1250000)">Thêm vào giỏ</button>
+        </div>
+
+        <div class="product" data-category="ao">
+            <img src="https://images.unsplash.com/photo-1520975916090-3105956dac38" alt="Áo thể thao">
+            <h3>Áo Thể Thao Nididas</h3>
+            <p class="price">490.000đ</p>
+            <button onclick="addToCart('Áo Thể Thao Nididas', 490000)">Thêm vào giỏ</button>
+        </div>
+
+        <div class="product" data-category="ao">
+            <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf" alt="Áo chạy bộ">
+            <h3>Áo Chạy Bộ Nididas</h3>
+            <p class="price">490.000đ</p>
+            <button onclick="addToCart('Áo Chạy Bộ Nididas', 490000)">Thêm vào giỏ</button>
+        </div>
+            <div class="product" data-category="quan">
+            <img src="https://images.unsplash.com/photo-1593032465171-8c9b63f94f42" alt="Quần thể thao">
+            <h3>Quần Thể Thao Nididas</h3>
+            <p class="price">390.000đ</p>
+            <button onclick="addToCart('Quần Thể Thao Nididas', 390000)">Thêm vào giỏ</button>
+        </div>
+
+        <div class="product" data-category="quan">
+            <img src="https://images.unsplash.com/photo-1581655353564-df123a1eb820" alt="Quần short thể thao">
+            <h3>Quần Short Nididas</h3>
+            <p class="price">350.000đ</p>
+            <button onclick="addToCart('Quần Short Nididas', 350000)">Thêm vào giỏ</button>
+        </div>
+
+        <div class="product" data-category="bong">
+            <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b" alt="Quả bóng đá">
+            <h3>Quả Bóng Đá Nididas</h3>
+            <p class="price">450.000đ</p>
+            <button onclick="addToCart('Quả Bóng Đá Nididas', 450000)">Thêm vào giỏ</button>
+        </div>
+
+        <div class="product" data-category="bong">
+            <img src="https://images.unsplash.com/photo-1521412644187-c49fa049e84d" alt="Bóng tập luyện">
+            <h3>Bóng Tập Luyện Nididas</h3>
+            <p class="price">420.000đ</p>
+            <button onclick="addToCart('Bóng Tập Luyện Nididas', 420000)">Thêm vào giỏ</button>
+        </div>
+
+        <div class="product" data-category="binh">
+            <img src="https://images.unsplash.com/photo-1600180758895-7f7a6f9d5c5e" alt="Bình nước thể thao">
+            <h3>Bình Nước Thể Thao Nididas</h3>
+            <p class="price">250.000đ</p>
+            <button onclick="addToCart('Bình Nước Thể Thao Nididas', 250000)">Thêm vào giỏ</button>
+        </div>
+
+        <div class="product" data-category="binh">
+            <img src="https://images.unsplash.com/photo-1611078489935-0cb964de46d6" alt="Bình nước nhựa">
+            <h3>Bình Nước Nhựa Nididas</h3>
+            <p class="price">220.000đ</p>
+            <button onclick="addToCart('Bình Nước Nhựa Nididas', 220000)">Thêm vào giỏ</button>
+        </div>
+
+        <div class="product" data-category="binh">
+            <img src="https://images.unsplash.com/photo-1616627988983-5d7a2c5c9b7b" alt="Bình giữ nhiệt">
+            <h3>Bình Giữ Nhiệt Nididas</h3>
+            <p class="price">320.000đ</p>
+            <button onclick="addToCart('Bình Giữ Nhiệt Nididas', 320000)">Thêm vào giỏ</button>
+        </div>
+
+        <div class="product" data-category="quan">
+            <img src="https://images.unsplash.com/photo-1600185367208-5d8c8b8b8b8b" alt="Quần dài thể thao">
+            <h3>Quần Dài Thể Thao Nididas</h3>
+            <p class="price">520.000đ</p>
+            <button onclick="addToCart('Quần Dài Thể Thao Nididas', 520000)">Thêm vào giỏ</button>
+        </div>
+    </div>
+</div>
+
+<div id="cart">
+    <h3>🛒 Giỏ hàng</h3>
+    <ul id="cartItems"></ul>
+    <p><strong>Tổng:</strong> <span id="total">0</span>đ</p>
+</div>
+
+<footer>
+    <p>© 2026 Nididas | Website bán đồ thể thao</p>
+</footer>
+
+<script>
+    let cart = {};
+
+    function addToCart(name, price) {
+        if (cart[name]) {
+            cart[name].qty++;
+        } else {
+            cart[name] = { price: price, qty: 1 };
+        }
+        renderCart();
+    }
+
+    function removeFromCart(name) {
+        delete cart[name];
+        renderCart();
+    }
+
+    function changeQty(name, delta) {
+        cart[name].qty += delta;
+        if (cart[name].qty <= 0) {
+            delete cart[name];
+        }
+        renderCart();
+    }
+
+    function renderCart() {
+        const cartItems = document.getElementById('cartItems');
+        cartItems.innerHTML = '';
+        let total = 0;
+
+        for (let name in cart) {
+            const item = cart[name];
+            total += item.price * item.qty;
+
+            const li = document.createElement('li');
+            li.innerHTML = `
+                <strong>${name}</strong><br>
+                Giá: ${item.price.toLocaleString()}đ<br>
+                Số lượng: 
+                <button onclick=\"changeQty('${name}', -1)\">-</button>
+                ${item.qty}
+                <button onclick=\"changeQty('${name}', 1)\">+</button>
+                <br>
+                <button onclick=\"removeFromCart('${name}')\">❌ Xóa</button>
+            `;
+            cartItems.appendChild(li);
+        }
+
+        document.getElementById('total').textContent = total.toLocaleString();
+    }
+
+    function filterProducts(category) {
+        const products = document.querySelectorAll('.product');
+        products.forEach(p => {
+            if (category === 'all' || p.dataset.category === category) {
+                p.style.display = 'block';
+            } else {
+                p.style.display = 'none';
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
